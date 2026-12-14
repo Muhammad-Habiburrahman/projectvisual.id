@@ -9,9 +9,15 @@
           `<a href="${esc(link.href)}" class="hover:text-white transition">${esc(link.label)}</a>`
       )
       .join('');
+    const mobileLinks = data.links
+      .map(
+        (link) =>
+          `<a href="${esc(link.href)}" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-xs font-medium text-studio-textMuted hover:text-white hover:bg-studio-card transition">${esc(link.label)}</a>`
+      )
+      .join('');
 
     container.innerHTML = `
-      <nav class="border-b border-studio-border/70 bg-studio-bg/90 backdrop-blur fixed w-full top-0 z-50">
+      <nav id="mainNav" class="border-b border-studio-border/70 bg-studio-bg/90 backdrop-blur fixed w-full top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-white"></span>
@@ -22,15 +28,30 @@
             ${navLinks}
           </div>
 
-          <div>
+          <div class="flex items-center gap-2">
             <a href="${esc(config.buildWhatsAppUrl(data.waMessage))}"
                target="_blank"
                rel="noopener noreferrer"
-               class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-white text-black hover:bg-slate-200 transition flex items-center gap-1.5">
+               class="px-3 sm:px-3.5 py-1.5 text-xs font-medium rounded-lg bg-white text-black hover:bg-slate-200 transition flex items-center gap-1.5">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
               <span>${esc(data.ctaText)}</span>
             </a>
+
+            <button type="button"
+                    id="mobileMenuBtn"
+                    aria-label="Buka menu navigasi"
+                    aria-expanded="false"
+                    aria-controls="mobileMenuPanel"
+                    class="md:hidden w-8 h-8 rounded-lg bg-studio-card border border-studio-border text-slate-200 hover:text-white hover:border-white/30 flex items-center justify-center transition">
+              <span id="mobileMenuIconOpen"><i data-lucide="menu" class="w-4 h-4"></i></span>
+              <span id="mobileMenuIconClose" class="hidden"><i data-lucide="x" class="w-4 h-4"></i></span>
+            </button>
           </div>
+        </div>
+
+        <div id="mobileMenuPanel"
+             class="hidden md:hidden border-t border-studio-border/70 bg-studio-bg/95 backdrop-blur px-6 py-4 space-y-1">
+          ${mobileLinks}
         </div>
       </nav>
     `;

@@ -49,13 +49,24 @@
 
     const galleryCards = items
       .map(
-        (item) => `
-        <div class="gallery-item bg-studio-card border border-studio-border rounded-lg overflow-hidden group transition duration-300" data-category="${esc(item.category)}">
-          <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+        (item, index) => `
+        <div class="gallery-item bg-studio-card border border-studio-border hover:border-white/30 rounded-lg overflow-hidden group transition duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/40"
+             data-category="${esc(item.category)}"
+             data-gallery-index="${index}"
+             role="button"
+             tabindex="0"
+             aria-label="Perbesar ${esc(item.title)}">
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-900">
             <img src="${esc(item.image)}"
                  alt="${esc(item.alt)}"
                  loading="lazy"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition duration-200 px-2.5 py-1.5 rounded-md bg-black/75 border border-white/20 text-white text-[11px] font-mono flex items-center gap-1.5 backdrop-blur-sm">
+                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                <span>Lihat</span>
+              </span>
+            </div>
           </div>
           <div class="p-3.5 flex justify-between items-center text-xs">
             <span class="font-medium text-white">${esc(item.title)}</span>

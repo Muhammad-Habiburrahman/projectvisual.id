@@ -22,6 +22,46 @@
     });
   }
 
+  function initMobileMenu() {
+    const nav = document.getElementById('mainNav');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const panel = document.getElementById('mobileMenuPanel');
+    const iconOpen = document.getElementById('mobileMenuIconOpen');
+    const iconClose = document.getElementById('mobileMenuIconClose');
+
+    if (!nav || !menuBtn || !panel || !iconOpen || !iconClose) return;
+
+    function setMenuOpen(isOpen) {
+      panel.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    }
+
+    menuBtn.addEventListener('click', () => {
+      setMenuOpen(panel.classList.contains('hidden'));
+    });
+
+    panel.addEventListener('click', (event) => {
+      if (event.target.closest('.mobile-nav-link')) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!panel.classList.contains('hidden') && !nav.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.classList.contains('hidden')) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
   function init() {
     const config = window.SkyLensConfig;
     const data = window.SkyLensData;
@@ -50,6 +90,7 @@
 
     const filterContainer = document.getElementById('filterContainer');
     const galleryGrid = document.getElementById('galleryGrid');
+    const lightboxModal = document.getElementById('lightboxModal');
     if (filterContainer && galleryGrid) {
       filterContainer.addEventListener('click', (event) => {
         const button = event.target.closest('.filter-btn');
@@ -59,6 +100,12 @@
         applyGalleryFilter(category, button, filterContainer, galleryGrid);
       });
     }
+
+    if (window.SkyLensLightbox && typeof window.SkyLensLightbox.init === 'function') {
+      window.SkyLensLightbox.init(lightboxModal, galleryGrid, data.galleryItems);
+    }
+
+    initMobileMenu();
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
