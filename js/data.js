@@ -3,7 +3,7 @@ window.SkyLensData = {
   navbar: {
     links: [
       { href: '#layanan', label: 'Layanan' },
-      { href: '#karya', label: 'Karya' },
+      { href: '#karya', label: 'Portofolio' },
       { href: '#harga', label: 'Paket & Harga' },
       { href: '#faq', label: 'Tanya Jawab' },
     ],
@@ -12,48 +12,52 @@ window.SkyLensData = {
   },
 
   hero: {
+    backgroundVideo: 'assets/1218(1).mp4',
     backgroundImage:
       'https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1920&auto=format&fit=crop',
-    backgroundAlt: 'Drone Silhouette Background',
-    badgeText: 'Dokumentasi Darat & Aerial Drone 4K',
+    backgroundAlt: 'Drone Aerial Video Background',
+    badgeText: 'VISUALIZE • CREATE • INSPIRE',
     title:
-      'Dokumentasi visual darat dan udara untuk acara pernikahan, event, & komersial.',
+      'Dokumentasi visual darat dan udara untuk wedding, event, & komersial.',
     subtitle:
-      'Kami menyediakan jasa fotografer, videografer, dan pilot drone 4K. Fokus kami sederhana: warna yang natural, tangkapan udara yang stabil, dan pengiriman file tepat waktu.',
-    primaryCta: 'Tanya Jadwal Tanggal',
+      'Tim fotografer, videografer, dan pilot drone 4K berpengalaman. Warna natural, tangkapan udara stabil, dan penyerahan file tepat waktu.',
+    primaryCta: 'Cek Ketersediaan Jadwal',
     primaryWaMessage: 'Halo ProjectVisual.ID, apakah ada jadwal tersedia untuk tanggal ini?',
-    secondaryCta: 'Lihat Galeri Foto & Video',
+    secondaryCta: 'Lihat Portofolio',
     secondaryHref: '#karya',
   },
 
   services: [
     {
-      code: '01 / FOTO',
+      icon: 'camera',
+      category: 'Fotografi',
       title: 'Fotografi Acara & Komersial',
       description:
-        'Liputan pernikahan, prewedding, wisuda, dokumentasi konser/seminar, dan foto produk UMKM.',
+        'Liputan pernikahan, prewedding, wisuda, dokumentasi konser atau seminar, hingga foto produk brand.',
       highlights: [
         'File master resolusi tinggi',
-        'Edit warna (color grading) rapi',
+        'Color grading natural & rapi',
       ],
     },
     {
-      code: '02 / VIDEO',
-      title: 'Videografi & Reels',
+      icon: 'clapperboard',
+      category: 'Videografi',
+      title: 'Videografi & Reels Sinematik',
       description:
-        'Highlight teaser 1 menit untuk Instagram/TikTok, video profil usaha, dan dokumentasi utuh acara.',
+        'Highlight teaser 1 menit untuk Instagram/TikTok, video profil perusahaan, dan dokumentasi utuh acara.',
       highlights: [
         'Perekaman 4K / 60fps',
-        'Termasuk lisensi musik background',
+        'Termasuk lisensi musik latar',
       ],
     },
     {
-      code: '03 / DRONE',
+      icon: 'navigation',
+      category: 'Aerial Drone',
       title: 'Aerial Drone 4K',
       description:
-        'Pengambilan sudut pandang dari atas untuk event luar ruangan, pemetaan area tanah, villa, atau arsitektur.',
+        'Pengambilan sudut pandang udara untuk event outdoor, pemetaan lahan, villa, resort, hingga arsitektur.',
       highlights: [
-        'Pilot tersertifikasi aman',
+        'Pilot berlisensi & aman',
         'Stabilisasi gimbal 3-axis',
       ],
     },
@@ -119,21 +123,21 @@ window.SkyLensData = {
 
   pricingPackages: [
     {
-      label: 'PAKET 01',
+      label: 'Paket Foto',
       title: 'Foto Acara (Standar)',
       price: 'Rp 1.500.000',
       features: [
-        '1 Fotografer',
+        '1 Fotografer profesional',
         'Liputan maksimal 4 jam',
-        'Minimal 50 foto diedit rapi',
-        'Semua file dikirim via Google Drive',
+        'Minimal 50 foto edit warna rapi',
+        'Pengiriman via Google Drive',
       ],
       ctaText: 'Pilih Paket Foto',
       waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Foto Standar.',
       featured: false,
     },
     {
-      label: 'PAKET 02 — PALING SERING DIPILIH',
+      label: 'Paling Populer',
       title: 'Foto + Video Teaser',
       price: 'Rp 3.500.000',
       features: [
@@ -141,7 +145,7 @@ window.SkyLensData = {
         'Liputan maksimal 8 jam',
         'Video Reels/TikTok (1 menit)',
         'Video Highlight dokumentasi (3 menit)',
-        '100+ foto diedit warna rapi',
+        '100+ foto edit warna rapi',
         'Flashdisk 32GB + Google Drive',
       ],
       ctaText: 'Pilih Foto + Video',
@@ -149,15 +153,15 @@ window.SkyLensData = {
       featured: true,
     },
     {
-      label: 'PAKET 03',
+      label: 'Paket Komplit',
       title: 'Komplit (+ Drone Udara)',
       price: 'Rp 5.000.000',
       features: [
         'Tim lengkap: Foto, Video, & Pilot Drone',
         'Liputan acara seharian penuh',
-        'Pengambilan rekaman udara 4K',
+        'Rekaman udara resolusi 4K',
         'Video dokumentasi utuh + aerial cut',
-        'Semua file RAW / mentahan diberikan',
+        'Seluruh file RAW / mentahan diberikan',
       ],
       ctaText: 'Pilih Paket Drone',
       waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Komplit Drone.',
@@ -184,26 +188,32 @@ window.SkyLensData = {
     {
       question: 'Apakah klien mendapatkan seluruh file mentahan (RAW)?',
       answer:
-        'Untuk Paket 03 (Komplit Drone), semua file mentahan foto dan video rekaman udara 4K otomatis kami berikan gratis. Untuk Paket 01 dan 02, file mentah bisa diminta dengan menyediakan media penyimpanan (harddisk/flashdisk eksternal).',
+        'Untuk Paket Komplit (+ Drone Udara), semua file mentahan foto dan video rekaman udara 4K otomatis kami berikan gratis. Untuk paket lainnya, file mentah bisa diminta dengan menyediakan media penyimpanan (harddisk/flashdisk eksternal).',
     },
   ],
 
+  faqSidebar: {
+    prompt: 'Masih ada pertanyaan lain seputar jadwal, konsep, atau penawaran khusus?',
+    ctaText: 'Tanya langsung via WA',
+    waMessage: 'Halo ProjectVisual.ID, ada beberapa hal yang ingin saya tanyakan terkait jasa liputan.',
+  },
+
   consultCta: {
-    eyebrow: 'KONSULTASI',
-    title: 'Mau tanya jadwal atau konsep acara?',
+    eyebrow: 'Konsultasi Gratis',
+    title: 'Siap abadikan momen spesial atau proyek Anda?',
     description:
-      'Kirim pesan langsung ke WhatsApp. Bebas tanya ketersediaan tanggal dan estimasi biaya tanpa komitmen.',
-    buttonText: 'Chat WhatsApp Langsung',
+      'Diskusikan jadwal, konsep acara, dan kebutuhan liputan langsung lewat WhatsApp tanpa komitmen.',
+    buttonText: 'Chat WhatsApp Sekarang',
     waMessage: 'Halo ProjectVisual.ID, mau tanya ketersediaan jadwal.',
   },
 
   footer: {
-    copyright: '© 2026 ProjectVisual.ID. Jasa Foto, Video, & Drone.',
+    copyright: '© 2026 ProjectVisual.ID — Jasa Foto, Video, & Aerial Drone.',
     author: 'Muhammad Habiburrahman',
   },
 
   floatingWa: {
-    label: 'Tanya Jadwal via WA',
+    label: 'Chat WA',
     waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi jasa foto/video/drone.',
   },
 };

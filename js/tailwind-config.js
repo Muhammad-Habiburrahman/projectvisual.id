@@ -1,4 +1,4 @@
-// Konfigurasi tema Tailwind CSS untuk SkyLens Studio
+// Konfigurasi tema Tailwind CSS untuk ProjectVisual.ID
 tailwind.config = {
   darkMode: 'class',
   theme: {
@@ -6,13 +6,13 @@ tailwind.config = {
       colors: {
         studio: {
           bg: '#0C0D0E',       // Hitam netral elegan
-          card: '#141618',     // Kartu gelap minimalis
-          border: '#24272B',   // Garis batas tipis rapi
-          textMuted: '#8A919A',
+          card: '#131518',     // Kartu gelap halus
+          border: '#23262B',   // Garis batas tipis rapi
+          textMuted: '#8E96A0',
         },
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },

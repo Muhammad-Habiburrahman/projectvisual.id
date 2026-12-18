@@ -43,11 +43,11 @@
           <div class="w-full flex items-center justify-between px-1 text-xs gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span id="lightboxTitle" class="font-semibold text-white text-sm truncate"></span>
-              <span id="lightboxBadge" class="shrink-0 text-[11px] font-mono text-studio-textMuted border border-studio-border px-2 py-0.5 rounded"></span>
+              <span id="lightboxBadge" class="shrink-0 text-[11px] font-medium text-sky-300 bg-sky-500/15 border border-sky-400/25 px-2.5 py-0.5 rounded-full"></span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="lightboxSwipeHint" class="text-[10px] font-mono text-studio-textMuted sm:hidden">Geser ↔</span>
-              <span id="lightboxCounter" class="text-[11px] font-mono text-studio-textMuted"></span>
+              <span id="lightboxSwipeHint" class="text-[10px] font-medium text-studio-textMuted sm:hidden">Geser ↔</span>
+              <span id="lightboxCounter" class="text-[11px] font-medium tabular-nums text-studio-textMuted"></span>
             </div>
           </div>
         </div>

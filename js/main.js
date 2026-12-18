@@ -2,9 +2,9 @@
 (function () {
   const FILTER_BTN_CLASSES = {
     active:
-      'filter-btn active-filter px-3 py-1.5 rounded-lg text-xs font-mono bg-white text-black font-semibold transition',
+      'filter-btn active-filter px-3.5 py-1.5 rounded-full text-xs bg-white text-black font-semibold transition',
     inactive:
-      'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-studio-card text-studio-textMuted border border-studio-border hover:text-white transition',
+      'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-studio-card text-studio-textMuted border border-studio-border hover:text-white transition',
   };
 
   function applyGalleryFilter(category, activeBtn, filterContainer, galleryGrid) {
@@ -82,7 +82,7 @@
       config
     );
     renderer.renderPricingSection(document.getElementById('harga'), data.pricingPackages, config);
-    renderer.renderFaqSection(document.getElementById('faq'), data.faqs, config);
+    renderer.renderFaqSection(document.getElementById('faq'), data.faqs, data.faqSidebar, config);
 
     layout.renderConsultCta(document.getElementById('konsultasi'), data.consultCta, config);
     layout.renderFooter(document.getElementById('footer'), data.footer, config);
