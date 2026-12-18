@@ -19,10 +19,12 @@
     container.innerHTML = `
       <nav id="mainNav" class="border-b border-studio-border/70 bg-studio-bg/90 backdrop-blur fixed w-full top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-white"></span>
-            <span class="font-bold tracking-tight text-white text-sm uppercase">${esc(config.brandPrefix)} <span class="text-studio-textMuted font-normal">${esc(config.brandSuffix)}</span></span>
-          </div>
+          <a href="#" class="flex items-center gap-2.5 group">
+            <img src="${esc(config.logoImage)}"
+                 alt="Logo ${esc(config.brandName)}"
+                 class="w-9 h-9 rounded-lg object-cover border border-studio-border bg-black shrink-0">
+            <span class="font-bold tracking-tight text-white text-sm">${esc(config.brandPrefix)}<span class="text-sky-400">${esc(config.brandAccent)}</span><span class="text-studio-textMuted font-normal">${esc(config.brandSuffix)}</span></span>
+          </a>
 
           <div class="hidden md:flex items-center gap-8 text-xs text-studio-textMuted font-medium">
             ${navLinks}
@@ -132,7 +134,11 @@
     const esc = config.escapeHtml;
 
     container.innerHTML = `
-      <footer class="border-t border-studio-border py-8 text-center text-xs text-studio-textMuted space-y-1">
+      <footer class="border-t border-studio-border py-10 text-center text-xs text-studio-textMuted space-y-2">
+        <img src="${esc(config.logoImage)}"
+             alt="Logo ${esc(config.brandName)}"
+             class="w-16 h-16 rounded-xl object-cover border border-studio-border bg-black mx-auto">
+        <p class="text-[10px] font-mono tracking-[0.2em] text-slate-400 pt-1">${esc(config.brandTagline)}</p>
         <p>${esc(footer.copyright)}</p>
         <p class="text-[11px]">Dibuat oleh <span class="text-slate-300">${esc(footer.author)}</span></p>
       </footer>

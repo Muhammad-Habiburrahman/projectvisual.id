@@ -1,4 +1,4 @@
-// Pengaturan terpusat SkyLens Studio (ubah nomor WA di sini untuk update semua tombol)
+// Pengaturan terpusat ProjectVisual.ID (ubah nomor WA di sini untuk update semua tombol)
 (function () {
   const HTML_ESCAPE_MAP = {
     '&': '&amp;',
@@ -9,8 +9,12 @@
   };
 
   window.SkyLensConfig = {
-    brandPrefix: 'SkyLens',
-    brandSuffix: 'Studio',
+    brandPrefix: 'Project',
+    brandAccent: 'Visual',
+    brandSuffix: '.ID',
+    brandName: 'ProjectVisual.ID',
+    brandTagline: 'VISUALIZE • CREATE • INSPIRE',
+    logoImage: 'assets/Logo.jpeg',
     whatsappNumber: '628971752512',
     buildWhatsAppUrl(message) {
       const cleanNumber = String(this.whatsappNumber).replace(/[^\d]/g, '');

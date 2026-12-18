@@ -1,4 +1,4 @@
-// Data konten terstruktur untuk SkyLens Studio
+// Data konten terstruktur untuk ProjectVisual.ID
 window.SkyLensData = {
   navbar: {
     links: [
@@ -8,7 +8,7 @@ window.SkyLensData = {
       { href: '#faq', label: 'Tanya Jawab' },
     ],
     ctaText: 'Hubungi WA',
-    waMessage: 'Halo SkyLens Studio, mau tanya jadwal dan harga jasa foto/video.',
+    waMessage: 'Halo ProjectVisual.ID, mau tanya jadwal dan harga jasa foto/video.',
   },
 
   hero: {
@@ -21,7 +21,7 @@ window.SkyLensData = {
     subtitle:
       'Kami menyediakan jasa fotografer, videografer, dan pilot drone 4K. Fokus kami sederhana: warna yang natural, tangkapan udara yang stabil, dan pengiriman file tepat waktu.',
     primaryCta: 'Tanya Jadwal Tanggal',
-    primaryWaMessage: 'Halo SkyLens, apakah ada jadwal tersedia untuk tanggal ini?',
+    primaryWaMessage: 'Halo ProjectVisual.ID, apakah ada jadwal tersedia untuk tanggal ini?',
     secondaryCta: 'Lihat Galeri Foto & Video',
     secondaryHref: '#karya',
   },
@@ -129,7 +129,7 @@ window.SkyLensData = {
         'Semua file dikirim via Google Drive',
       ],
       ctaText: 'Pilih Paket Foto',
-      waMessage: 'Halo SkyLens, saya tertarik dengan Paket Foto Standar.',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Foto Standar.',
       featured: false,
     },
     {
@@ -145,7 +145,7 @@ window.SkyLensData = {
         'Flashdisk 32GB + Google Drive',
       ],
       ctaText: 'Pilih Foto + Video',
-      waMessage: 'Halo SkyLens, saya tertarik dengan Paket Foto dan Video.',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Foto dan Video.',
       featured: true,
     },
     {
@@ -160,7 +160,7 @@ window.SkyLensData = {
         'Semua file RAW / mentahan diberikan',
       ],
       ctaText: 'Pilih Paket Drone',
-      waMessage: 'Halo SkyLens, saya tertarik dengan Paket Komplit Drone.',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Komplit Drone.',
       featured: false,
     },
   ],
@@ -189,21 +189,21 @@ window.SkyLensData = {
   ],
 
   consultCta: {
-    eyebrow: '// KONSULTASI',
+    eyebrow: 'KONSULTASI',
     title: 'Mau tanya jadwal atau konsep acara?',
     description:
       'Kirim pesan langsung ke WhatsApp. Bebas tanya ketersediaan tanggal dan estimasi biaya tanpa komitmen.',
     buttonText: 'Chat WhatsApp Langsung',
-    waMessage: 'Halo SkyLens, mau tanya ketersediaan jadwal.',
+    waMessage: 'Halo ProjectVisual.ID, mau tanya ketersediaan jadwal.',
   },
 
   footer: {
-    copyright: '© 2026 SkyLens Studio. Jasa Foto, Video, & Drone.',
+    copyright: '© 2026 ProjectVisual.ID. Jasa Foto, Video, & Drone.',
     author: 'Muhammad Habiburrahman',
   },
 
   floatingWa: {
     label: 'Tanya Jadwal via WA',
-    waMessage: 'Halo SkyLens Studio, saya mau konsultasi jasa foto/video/drone.',
+    waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi jasa foto/video/drone.',
   },
 };

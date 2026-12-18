@@ -31,7 +31,7 @@
       .join('');
 
     container.innerHTML = `
-      ${sectionHeader('// 01. LAYANAN', 'Apa yang Kami Kerjakan', esc)}
+      ${sectionHeader('01. LAYANAN', 'Apa yang Kami Kerjakan', esc)}
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
     `;
   }
@@ -80,7 +80,7 @@
     container.innerHTML = `
       <div class="border-b border-studio-border/60 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-mono text-studio-textMuted uppercase tracking-widest">// 02. DOKUMENTASI</span>
+          <span class="text-xs font-mono text-studio-textMuted uppercase tracking-widest">02. DOKUMENTASI</span>
           <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">Koleksi Hasil Pengambilan Gambar</h2>
         </div>
         <div class="flex flex-wrap gap-1.5" id="filterContainer">${filterButtons}</div>
@@ -130,7 +130,7 @@
       .join('');
 
     container.innerHTML = `
-      ${sectionHeader('// 03. DAFTAR HARGA', 'Paket Liputan & Biaya', esc)}
+      ${sectionHeader('03. DAFTAR HARGA', 'Paket Liputan & Biaya', esc)}
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
     `;
   }
@@ -156,7 +156,7 @@
       .join('');
 
     container.innerHTML = `
-      ${sectionHeader('// 04. TANYA JAWAB', 'Pertanyaan yang Sering Diajukan', esc)}
+      ${sectionHeader('04. TANYA JAWAB', 'Pertanyaan yang Sering Diajukan', esc)}
       <div class="space-y-3 max-w-3xl">${items}</div>
     `;
   }
