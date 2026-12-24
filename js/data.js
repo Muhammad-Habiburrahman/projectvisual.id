@@ -8,19 +8,17 @@ window.SkyLensData = {
       { href: '#faq', label: 'Tanya Jawab' },
     ],
     ctaText: 'Hubungi WA',
-    waMessage: 'Halo ProjectVisual.ID, mau tanya jadwal dan harga jasa foto/video.',
+    waMessage: 'Halo ProjectVisual.ID, mau tanya jadwal dan harga jasa video drone & dokumentasi acara.',
   },
 
   hero: {
     backgroundVideo: 'assets/1218(1).mp4',
-    backgroundImage:
-      'https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=1920&auto=format&fit=crop',
-    backgroundAlt: 'Drone Aerial Video Background',
+    backgroundAlt: 'ProjectVisual.ID Aerial Video Banner',
     badgeText: 'VISUALIZE • CREATE • INSPIRE',
     title:
-      'Dokumentasi visual darat dan udara untuk wedding, event, & komersial.',
+      'Jasa video drone 4K & dokumentasi acara untuk event dan kebutuhan komersial.',
     subtitle:
-      'Tim fotografer, videografer, dan pilot drone 4K berpengalaman. Warna natural, tangkapan udara stabil, dan penyerahan file tepat waktu.',
+      'Tim dokumentasi acara dan pilot drone profesional. Tangkapan udara stabil, visual sinematik, dan penyerahan file tepat waktu.',
     primaryCta: 'Cek Ketersediaan Jadwal',
     primaryWaMessage: 'Halo ProjectVisual.ID, apakah ada jadwal tersedia untuk tanggal ini?',
     secondaryCta: 'Lihat Portofolio',
@@ -29,142 +27,165 @@ window.SkyLensData = {
 
   services: [
     {
-      icon: 'camera',
-      category: 'Fotografi',
-      title: 'Fotografi Acara & Komersial',
-      description:
-        'Liputan pernikahan, prewedding, wisuda, dokumentasi konser atau seminar, hingga foto produk brand.',
-      highlights: [
-        'File master resolusi tinggi',
-        'Color grading natural & rapi',
-      ],
-    },
-    {
-      icon: 'clapperboard',
-      category: 'Videografi',
-      title: 'Videografi & Reels Sinematik',
-      description:
-        'Highlight teaser 1 menit untuk Instagram/TikTok, video profil perusahaan, dan dokumentasi utuh acara.',
-      highlights: [
-        'Perekaman 4K / 60fps',
-        'Termasuk lisensi musik latar',
-      ],
-    },
-    {
-      icon: 'navigation',
+      icon: 'drone',
       category: 'Aerial Drone',
-      title: 'Aerial Drone 4K',
+      title: 'Video Drone 4K',
       description:
-        'Pengambilan sudut pandang udara untuk event outdoor, pemetaan lahan, villa, resort, hingga arsitektur.',
+        'Pengambilan gambar dari udara untuk event outdoor, pemetaan area proyek, villa, resort, dan properti komersial.',
       highlights: [
-        'Pilot berlisensi & aman',
-        'Stabilisasi gimbal 3-axis',
+        'Rekaman udara 4K stabil',
+        'Pilot berpengalaman & aman',
+      ],
+    },
+    {
+      icon: 'eventCamera',
+      category: 'Dokumentasi Acara',
+      title: 'Dokumentasi Event & Konser',
+      description:
+        'Liputan acara perusahaan, seminar, festival, gathering, hingga konser musik dari awal hingga selesai.',
+      highlights: [
+        'Highlight teaser & full coverage',
+        'Audio & visual tertata rapi',
+      ],
+    },
+    {
+      icon: 'reel',
+      category: 'Reels & Komersial',
+      title: 'Video Highlight & Reels',
+      description:
+        'Editing video pendek siap upload untuk Instagram Reels, TikTok, dan video profil perusahaan atau proyek.',
+      highlights: [
+        'Color grading natural & sinematik',
+        'Termasuk musik latar berlisensi',
       ],
     },
   ],
 
   galleryFilters: [
     { id: 'all', label: 'Semua' },
-    { id: 'drone', label: 'Aerial Drone' },
-    { id: 'foto', label: 'Fotografi' },
-    { id: 'video', label: 'Videografi' },
+    { id: 'drone', label: 'Video Drone' },
+    { id: 'acara', label: 'Dokumentasi Acara' },
   ],
 
   galleryItems: [
     {
       category: 'drone',
+      video: 'assets/1218(1).mp4',
       image:
         'https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=800&auto=format&fit=crop',
       alt: 'Aerial Drone Landscape',
-      title: 'Aerial Landscape Proyek',
-      badge: 'Drone 4K',
+      title: 'Aerial Showreel & Proyek',
+      badge: 'Video Drone',
     },
     {
-      category: 'foto',
+      category: 'acara',
       image:
-        'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop',
-      alt: 'Liputan Pernikahan',
-      title: 'Liputan Wedding & Akad',
-      badge: 'Fotografi',
+        'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=800&auto=format&fit=crop',
+      alt: 'Dokumentasi Seminar & Konferensi',
+      title: 'Liputan Seminar & Gathering',
+      badge: 'Dokumentasi Acara',
     },
     {
-      category: 'video',
+      category: 'acara',
       image:
         'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=800&auto=format&fit=crop',
-      alt: 'Dokumentasi Event',
-      title: 'Commercial Video Teaser',
-      badge: 'Videografi',
+      alt: 'Dokumentasi Event Komersial',
+      title: 'Commercial Event Teaser',
+      badge: 'Dokumentasi Acara',
     },
     {
       category: 'drone',
       image:
         'https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=800&auto=format&fit=crop',
-      alt: 'FPV Drone Villa',
+      alt: 'Aerial Drone Villa & Resort',
       title: 'Dokumentasi Villa & Resort',
-      badge: 'Drone 4K',
+      badge: 'Video Drone',
     },
     {
-      category: 'foto',
+      category: 'acara',
       image:
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
-      alt: 'Wisuda & Portrait',
-      title: 'Portrait Studio & Wisuda',
-      badge: 'Fotografi',
+        'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop',
+      alt: 'Dokumentasi Panggung & Corporate Event',
+      title: 'Corporate & Stage Event',
+      badge: 'Dokumentasi Acara',
     },
     {
-      category: 'video',
+      category: 'acara',
       image:
         'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop',
-      alt: 'Aftermovie Konser',
+      alt: 'Aftermovie Konser & Festival',
       title: 'Aftermovie Event & Konser',
-      badge: 'Videografi',
+      badge: 'Dokumentasi Acara',
+    },
+  ],
+
+  workflowSteps: [
+    {
+      step: '01',
+      title: 'Konsultasi & Jadwal',
+      description: 'Tentukan tanggal, lokasi acara, dan kebutuhan liputan atau durasi terbang drone.',
+    },
+    {
+      step: '02',
+      title: 'Cek Lokasi & Izin',
+      description: 'Kami cek kondisi area, pencahayaan, serta zona aman terbang drone sebelum hari H.',
+    },
+    {
+      step: '03',
+      title: 'DP 30% Kunci Slot',
+      description: 'Jadwal resmi dikunci setelah pembayaran DP 30%, pelunasan maksimal saat acara selesai.',
+    },
+    {
+      step: '04',
+      title: 'Liputan & Serah File',
+      description: 'Eksekusi tepat waktu di lapangan dan pengiriman hasil editing rapi via Google Drive.',
     },
   ],
 
   pricingPackages: [
     {
-      label: 'Paket Foto',
-      title: 'Foto Acara (Standar)',
+      label: 'Paket Drone',
+      title: 'Video Drone Only',
       price: 'Rp 1.500.000',
       features: [
-        '1 Fotografer profesional',
-        'Liputan maksimal 4 jam',
-        'Minimal 50 foto edit warna rapi',
-        'Pengiriman via Google Drive',
+        '1 Pilot Drone + unit kamera 4K',
+        'Sesi terbang hingga 3 baterai / ±2–3 jam',
+        'Rekaman udara 4K stabil & sinematik',
+        'Semua file dikirim via Google Drive',
       ],
-      ctaText: 'Pilih Paket Foto',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Foto Standar.',
+      ctaText: 'Pilih Paket Drone',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Video Drone Only.',
       featured: false,
     },
     {
       label: 'Paling Populer',
-      title: 'Foto + Video Teaser',
+      title: 'Dokumentasi Acara',
       price: 'Rp 3.500.000',
       features: [
-        '1 Fotografer + 1 Videografer',
-        'Liputan maksimal 8 jam',
+        'Tim dokumentasi acara profesional',
+        'Liputan acara maksimal 8 jam',
         'Video Reels/TikTok (1 menit)',
-        'Video Highlight dokumentasi (3 menit)',
-        '100+ foto edit warna rapi',
+        'Video Highlight acara (3 menit)',
+        'Color grading natural & rapi',
         'Flashdisk 32GB + Google Drive',
       ],
-      ctaText: 'Pilih Foto + Video',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Foto dan Video.',
+      ctaText: 'Pilih Dokumentasi Acara',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Dokumentasi Acara.',
       featured: true,
     },
     {
       label: 'Paket Komplit',
-      title: 'Komplit (+ Drone Udara)',
+      title: 'Dokumentasi Acara + Drone',
       price: 'Rp 5.000.000',
       features: [
-        'Tim lengkap: Foto, Video, & Pilot Drone',
+        'Tim dokumentasi acara + Pilot Drone',
         'Liputan acara seharian penuh',
-        'Rekaman udara resolusi 4K',
+        'Rekaman udara 4K + liputan darat',
         'Video dokumentasi utuh + aerial cut',
-        'Seluruh file RAW / mentahan diberikan',
+        'Seluruh file mentahan video diberikan',
       ],
-      ctaText: 'Pilih Paket Drone',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Komplit Drone.',
+      ctaText: 'Pilih Paket Komplit',
+      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Komplit Dokumentasi Acara + Drone.',
       featured: false,
     },
   ],
@@ -173,7 +194,7 @@ window.SkyLensData = {
     {
       question: 'Berapa lama estimasi proses pengerjaan dan editing?',
       answer:
-        'Untuk preview foto teaser (10–15 foto) biasanya kami kirimkan 1–2 hari setelah acara. Seluruh paket foto yang diedit warna dan video highlight final diserahkan dalam rentang waktu 7 hingga 14 hari kerja via Google Drive atau flashdisk.',
+        'Untuk preview teaser singkat (Reels 30–60 detik) biasanya kami kirimkan 1–2 hari setelah acara. Video highlight final beserta kompilasi rekaman drone diserahkan dalam rentang waktu 7 hingga 14 hari kerja via Google Drive atau flashdisk.',
     },
     {
       question: 'Apakah melayani liputan acara di luar kota?',
@@ -188,32 +209,43 @@ window.SkyLensData = {
     {
       question: 'Apakah klien mendapatkan seluruh file mentahan (RAW)?',
       answer:
-        'Untuk Paket Komplit (+ Drone Udara), semua file mentahan foto dan video rekaman udara 4K otomatis kami berikan gratis. Untuk paket lainnya, file mentah bisa diminta dengan menyediakan media penyimpanan (harddisk/flashdisk eksternal).',
+        'Untuk Paket Komplit (Dokumentasi Acara + Drone), semua file mentahan video dokumentasi dan rekaman udara 4K otomatis kami berikan gratis. Untuk paket lainnya, file mentah bisa diminta dengan menyediakan media penyimpanan (harddisk/flashdisk eksternal).',
     },
   ],
 
   faqSidebar: {
-    prompt: 'Masih ada pertanyaan lain seputar jadwal, konsep, atau penawaran khusus?',
+    prompt: 'Masih ada pertanyaan lain seputar jadwal, izin terbang drone, atau konsep acara?',
     ctaText: 'Tanya langsung via WA',
-    waMessage: 'Halo ProjectVisual.ID, ada beberapa hal yang ingin saya tanyakan terkait jasa liputan.',
+    waMessage: 'Halo ProjectVisual.ID, ada beberapa hal yang ingin saya tanyakan terkait jasa video drone & dokumentasi acara.',
   },
 
   consultCta: {
-    eyebrow: 'Konsultasi Gratis',
-    title: 'Siap abadikan momen spesial atau proyek Anda?',
+    eyebrow: 'Konsultasi & Booking',
+    title: 'Cek jadwal atau diskusi konsep acara',
     description:
-      'Diskusikan jadwal, konsep acara, dan kebutuhan liputan langsung lewat WhatsApp tanpa komitmen.',
-    buttonText: 'Chat WhatsApp Sekarang',
+      'Isi detail singkat di samping untuk langsung mengirim format tanya jadwal ke WhatsApp kami.',
+    buttonText: 'Kirim ke WhatsApp',
     waMessage: 'Halo ProjectVisual.ID, mau tanya ketersediaan jadwal.',
+    packageOptions: [
+      'Video Drone Only (Rp 1.500.000)',
+      'Dokumentasi Acara (Rp 3.500.000)',
+      'Dokumentasi Acara + Drone (Rp 5.000.000)',
+      'Custom / Konsultasi Dulu',
+    ],
   },
 
   footer: {
-    copyright: '© 2026 ProjectVisual.ID — Jasa Foto, Video, & Aerial Drone.',
+    copyright: '© 2026 ProjectVisual.ID — Jasa Video Drone & Dokumentasi Acara.',
     author: 'Muhammad Habiburrahman',
+    socials: [
+      { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/projectvisual.id' },
+      { name: 'TikTok', icon: 'tiktok', url: 'https://www.tiktok.com/@projectvisual.id' },
+      { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@projectvisualid' },
+    ],
   },
 
   floatingWa: {
     label: 'Chat WA',
-    waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi jasa foto/video/drone.',
+    waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi jasa video drone & dokumentasi acara.',
   },
 };

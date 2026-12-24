@@ -10,6 +10,11 @@ tailwind.config = {
           border: '#23262B',   // Garis batas tipis rapi
           textMuted: '#8E96A0',
         },
+        brand: {
+          blue: '#0088FF',     // Biru elektrik utama logo ProjectVisual.ID
+          blueLight: '#33A0FF',
+          blueDeep: '#0055CC',
+        },
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],

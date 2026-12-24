@@ -12,6 +12,10 @@
     return Array.from(cards, (card) => Number(card.getAttribute('data-gallery-index')));
   }
 
+  function icon(name, className) {
+    return window.SkyLensIcons ? window.SkyLensIcons.get(name, className) : '';
+  }
+
   function buildMarkup() {
     return `
       <div id="lightboxOverlay"
@@ -23,14 +27,14 @@
                 id="lightboxClose"
                 aria-label="Tutup preview"
                 class="z-10 absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+          ${icon('close', 'w-5 h-5')}
         </button>
 
         <button type="button"
                 id="lightboxPrev"
-                aria-label="Foto sebelumnya"
+                aria-label="Karya sebelumnya"
                 class="z-10 absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
-          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          ${icon('chevronLeft', 'w-5 h-5')}
         </button>
 
         <div class="max-w-4xl w-full flex flex-col items-center gap-3" id="lightboxContent">
@@ -39,11 +43,16 @@
                  src=""
                  alt=""
                  class="max-h-[75vh] w-auto max-w-full object-contain select-none">
+            <video id="lightboxVideo"
+                   controls
+                   playsinline
+                   preload="metadata"
+                   class="hidden max-h-[75vh] w-full max-w-full bg-black"></video>
           </div>
           <div class="w-full flex items-center justify-between px-1 text-xs gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span id="lightboxTitle" class="font-semibold text-white text-sm truncate"></span>
-              <span id="lightboxBadge" class="shrink-0 text-[11px] font-medium text-sky-300 bg-sky-500/15 border border-sky-400/25 px-2.5 py-0.5 rounded-full"></span>
+              <span id="lightboxBadge" class="shrink-0 text-[11px] font-medium text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2.5 py-0.5 rounded-full"></span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="lightboxSwipeHint" class="text-[10px] font-medium text-studio-textMuted sm:hidden">Geser ↔</span>
@@ -54,9 +63,9 @@
 
         <button type="button"
                 id="lightboxNext"
-                aria-label="Foto berikutnya"
+                aria-label="Karya berikutnya"
                 class="z-10 absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
-          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          ${icon('chevronRight', 'w-5 h-5')}
         </button>
       </div>
     `;
@@ -70,6 +79,7 @@
     const overlay = document.getElementById('lightboxOverlay');
     const stageEl = document.getElementById('lightboxStage');
     const imageEl = document.getElementById('lightboxImage');
+    const videoEl = document.getElementById('lightboxVideo');
     const titleEl = document.getElementById('lightboxTitle');
     const badgeEl = document.getElementById('lightboxBadge');
     const counterEl = document.getElementById('lightboxCounter');
@@ -82,13 +92,42 @@
     let currentPosition = 0;
     let lastTriggerEl = null;
 
+    function resetVideo() {
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoEl.removeAttribute('poster');
+      videoEl.load();
+    }
+
     function updateSlide() {
       const itemIndex = visibleIndices[currentPosition];
       const item = items[itemIndex];
       if (!item) return;
 
-      imageEl.src = resolveFullImageUrl(item);
-      imageEl.alt = item.alt || item.title;
+      if (item.video) {
+        imageEl.classList.add('hidden');
+        imageEl.src = '';
+        videoEl.classList.remove('hidden');
+        videoEl.classList.remove('lightbox-media-swap');
+        void videoEl.offsetWidth;
+        videoEl.classList.add('lightbox-media-swap');
+        videoEl.src = item.video;
+        if (item.image) videoEl.poster = resolveFullImageUrl(item);
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      } else {
+        resetVideo();
+        videoEl.classList.add('hidden');
+        imageEl.classList.remove('hidden');
+        imageEl.classList.remove('lightbox-media-swap');
+        void imageEl.offsetWidth;
+        imageEl.classList.add('lightbox-media-swap');
+        imageEl.src = resolveFullImageUrl(item);
+        imageEl.alt = item.alt || item.title;
+      }
+
       titleEl.textContent = item.title;
       badgeEl.textContent = item.badge;
       counterEl.textContent = `${currentPosition + 1} / ${visibleIndices.length}`;
@@ -96,7 +135,7 @@
       const hasMultiple = visibleIndices.length > 1;
       prevBtn.classList.toggle('hidden', !hasMultiple);
       nextBtn.classList.toggle('hidden', !hasMultiple);
-      swipeHintEl.classList.toggle('hidden', !hasMultiple);
+      swipeHintEl.classList.toggle('hidden', !hasMultiple || Boolean(item.video));
     }
 
     function openAt(globalIndex, triggerEl) {
@@ -109,7 +148,7 @@
 
       updateSlide();
       overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
+      overlay.classList.add('flex', 'is-open');
       document.body.classList.add('overflow-hidden');
       closeBtn.focus();
     }
@@ -117,8 +156,9 @@
     function close() {
       if (overlay.classList.contains('hidden')) return;
       overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
+      overlay.classList.remove('flex', 'is-open');
       document.body.classList.remove('overflow-hidden');
+      resetVideo();
       imageEl.src = '';
       imageEl.style.transform = '';
       imageEl.style.opacity = '';
@@ -150,7 +190,7 @@
       stageEl.addEventListener(
         'touchstart',
         (event) => {
-          if (event.touches.length !== 1 || visibleIndices.length <= 1) return;
+          if (event.touches.length !== 1 || visibleIndices.length <= 1 || !videoEl.classList.contains('hidden')) return;
           startX = event.touches[0].clientX;
           startY = event.touches[0].clientY;
           deltaX = 0;

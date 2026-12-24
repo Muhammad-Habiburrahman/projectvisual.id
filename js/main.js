@@ -1,4 +1,4 @@
-// Inisialisasi aplikasi dan interaksi halaman SkyLens Studio
+// Inisialisasi aplikasi dan interaksi halaman ProjectVisual.ID
 (function () {
   const FILTER_BTN_CLASSES = {
     active:
@@ -7,6 +7,8 @@
       'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-studio-card text-studio-textMuted border border-studio-border hover:text-white transition',
   };
 
+  let filterTimer = null;
+
   function applyGalleryFilter(category, activeBtn, filterContainer, galleryGrid) {
     const allButtons = filterContainer.querySelectorAll('.filter-btn');
     allButtons.forEach((btn) => {
@@ -14,12 +16,44 @@
     });
     activeBtn.className = FILTER_BTN_CLASSES.active;
 
-    const items = galleryGrid.querySelectorAll('.gallery-item');
+    if (filterTimer) {
+      window.clearTimeout(filterTimer);
+      filterTimer = null;
+    }
+
+    const items = Array.from(galleryGrid.querySelectorAll('.gallery-item'));
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) {
+      items.forEach((item) => {
+        const shouldShow = category === 'all' || item.getAttribute('data-category') === category;
+        item.classList.remove('is-filtering');
+        item.classList.toggle('hidden', !shouldShow);
+      });
+      return;
+    }
+
     items.forEach((item) => {
-      const itemCategory = item.getAttribute('data-category');
-      const shouldShow = category === 'all' || itemCategory === category;
-      item.classList.toggle('hidden', !shouldShow);
+      item.style.setProperty('--stagger-delay', '0ms');
+      item.classList.add('is-filtering');
     });
+
+    filterTimer = window.setTimeout(() => {
+      items.forEach((item) => {
+        const shouldShow = category === 'all' || item.getAttribute('data-category') === category;
+        item.classList.toggle('hidden', !shouldShow);
+      });
+
+      window.requestAnimationFrame(() => {
+        items.forEach((item) => {
+          if (!item.classList.contains('hidden')) {
+            item.classList.remove('is-filtering');
+          }
+        });
+      });
+      filterTimer = null;
+    }, 160);
   }
 
   function initMobileMenu() {
@@ -62,6 +96,193 @@
     });
   }
 
+  function initScrollReveal() {
+    const sections = Array.from(
+      document.querySelectorAll('#layanan, #karya, #alur, #harga, #faq, #konsultasi')
+    );
+    if (sections.length === 0) return;
+
+    sections.forEach((section) => section.classList.add('reveal-section'));
+
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((section) => section.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  function initActiveNav() {
+    const desktopLinks = Array.from(document.querySelectorAll('.nav-link[data-section-link]'));
+    const mobileLinks = Array.from(document.querySelectorAll('.mobile-nav-link[data-section-link]'));
+    if (desktopLinks.length === 0) return;
+
+    const sections = desktopLinks
+      .map((link) => {
+        const id = link.getAttribute('data-section-link');
+        const el = id ? document.getElementById(id) : null;
+        return el ? { id, el } : null;
+      })
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    function setActiveSection(activeId) {
+      desktopLinks.forEach((link) => {
+        const isActive = link.getAttribute('data-section-link') === activeId;
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('text-studio-textMuted', !isActive);
+        const indicator = link.querySelector('.nav-indicator');
+        if (indicator) {
+          indicator.classList.toggle('scale-x-100', isActive);
+          indicator.classList.toggle('scale-x-0', !isActive);
+        }
+      });
+
+      mobileLinks.forEach((link) => {
+        const isActive = link.getAttribute('data-section-link') === activeId;
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('bg-studio-card/80', isActive);
+        link.classList.toggle('text-studio-textMuted', !isActive);
+      });
+    }
+
+    function updateOnScroll() {
+      const scrollMarker = window.scrollY + 150;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      let activeId = '';
+      if (atBottom) {
+        activeId = sections[sections.length - 1].id;
+      } else {
+        sections.forEach(({ id, el }) => {
+          if (el.offsetTop <= scrollMarker) {
+            activeId = id;
+          }
+        });
+      }
+
+      setActiveSection(activeId);
+    }
+
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateOnScroll();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+
+    updateOnScroll();
+  }
+
+  function initBookingForm(config) {
+    const form = document.getElementById('bookingForm');
+    if (!form) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = (form.elements.name.value || '').trim();
+      const date = (form.elements.date.value || '').trim();
+      const location = (form.elements.location.value || '').trim();
+      const pkg = (form.elements.package.value || '').trim();
+
+      const message = [
+        `Halo ${config.brandName}, saya mau cek ketersediaan jadwal:`,
+        `• Nama/Instansi: ${name}`,
+        `• Tanggal Acara: ${date}`,
+        `• Lokasi: ${location}`,
+        `• Layanan/Paket: ${pkg}`,
+      ].join('\n');
+
+      window.open(config.buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  function initNavbarScroll() {
+    const nav = document.getElementById('mainNav');
+    if (!nav) return;
+
+    function updateNav() {
+      const scrolled = window.scrollY > 20;
+      nav.classList.toggle('shadow-xl', scrolled);
+      nav.classList.toggle('border-studio-border', scrolled);
+      nav.classList.toggle('border-studio-border/60', !scrolled);
+    }
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+  }
+
+  function initHeroParallax() {
+    const heroHeader = document.getElementById('heroHeader');
+    const heroParallax = document.getElementById('heroParallax');
+    if (!heroHeader || !heroParallax) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      heroParallax.style.transform = '';
+      return;
+    }
+
+    let ticking = false;
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const limit = heroHeader.offsetHeight + 120;
+      if (scrollY <= limit) {
+        const offset = (scrollY * 0.2).toFixed(1);
+        heroParallax.style.transform = `translate3d(0, ${offset}px, 0) scale(1.06)`;
+      }
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      },
+      { passive: true }
+    );
+  }
+
+  function initCardSpotlight() {
+    const supportsHover =
+      window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!supportsHover) return;
+
+    const mainEl = document.querySelector('main');
+    if (!mainEl) return;
+
+    mainEl.addEventListener('mousemove', (event) => {
+      const card = event.target.closest('.spotlight-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    });
+  }
+
   function init() {
     const config = window.SkyLensConfig;
     const data = window.SkyLensData;
@@ -81,6 +302,7 @@
       FILTER_BTN_CLASSES,
       config
     );
+    renderer.renderWorkflowSection(document.getElementById('alur'), data.workflowSteps, config);
     renderer.renderPricingSection(document.getElementById('harga'), data.pricingPackages, config);
     renderer.renderFaqSection(document.getElementById('faq'), data.faqs, data.faqSidebar, config);
 
@@ -106,10 +328,12 @@
     }
 
     initMobileMenu();
-
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
+    initNavbarScroll();
+    initHeroParallax();
+    initCardSpotlight();
+    initBookingForm(config);
+    initScrollReveal();
+    initActiveNav();
   }
 
   document.addEventListener('DOMContentLoaded', init);
