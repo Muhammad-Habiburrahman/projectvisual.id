@@ -92,7 +92,7 @@
               class="w-full h-full object-cover opacity-60 brightness-125 contrast-110">`;
 
     container.innerHTML = `
-      <header id="heroHeader" class="relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden">
+      <header id="heroHeader" class="relative pt-28 pb-20 md:pt-40 md:pb-28 overflow-hidden">
         <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
           <div id="heroParallax" class="w-full h-full will-change-transform" style="transform: scale(1.06);">
             ${backgroundMedia}
@@ -221,7 +221,7 @@
     const esc = config.escapeHtml;
     const socialLinks = Array.isArray(footer.socials) && footer.socials.length > 0
       ? `
-        <div class="flex items-center justify-center gap-2.5 pt-2 pb-1">
+        <div class="flex items-center justify-center md:justify-end gap-2.5">
           ${footer.socials
             .map(
               (social) => `
@@ -240,14 +240,23 @@
       : '';
 
     container.innerHTML = `
-      <footer class="border-t border-studio-border/80 py-10 text-center text-xs text-studio-textMuted space-y-2">
-        <img src="${esc(config.logoImage)}"
-             alt="Logo ${esc(config.brandName)}"
-             class="w-14 h-14 rounded-xl object-cover border border-studio-border bg-black mx-auto">
-        <p class="text-[10px] font-semibold tracking-[0.22em] text-slate-400 pt-1">${formatTagline(config.brandTagline, esc)}</p>
-        ${socialLinks}
-        <p>${esc(footer.copyright)}</p>
-        <p class="text-[11px] text-slate-500">Dibuat oleh <span class="text-slate-300">${esc(footer.author)}</span></p>
+      <footer class="border-t border-studio-border/80 py-10 text-xs text-studio-textMuted">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div class="flex flex-col sm:flex-row items-center gap-3.5">
+            <img src="${esc(config.logoImage)}"
+                 alt="Logo ${esc(config.brandName)}"
+                 class="w-12 h-12 rounded-xl object-cover border border-studio-border bg-black shrink-0">
+            <div class="space-y-1">
+              <p class="text-[10px] font-semibold tracking-[0.22em] text-slate-300">${formatTagline(config.brandTagline, esc)}</p>
+              <p>${esc(footer.copyright)}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center md:items-end gap-2.5">
+            ${socialLinks}
+            <p class="text-[11px] text-slate-500">Dibuat oleh <span class="text-slate-300">${esc(footer.author)}</span></p>
+          </div>
+        </div>
       </footer>
     `;
   }

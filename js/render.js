@@ -69,18 +69,18 @@
         const isVideo = Boolean(item.video);
         const actionIcon = isVideo
           ? `
-            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-blue text-white text-[10px] font-semibold flex items-center gap-1 shadow-lg">
-              ${icon('play', 'w-3 h-3')}
+            <span class="absolute top-2.5 right-2.5 px-2 py-1 rounded-full bg-brand-blue text-white text-[10px] font-semibold flex items-center gap-1 shadow-lg">
+              ${icon('play', 'w-2.5 h-2.5')}
               <span>Play</span>
             </span>`
           : `
-            <span class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition duration-200 w-8 h-8 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-sm">
+            <span class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition duration-200 w-7 h-7 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-sm">
               ${icon('expand', 'w-3.5 h-3.5')}
             </span>`;
 
         return `
         <div class="reveal-item gallery-item relative aspect-[4/3] bg-studio-card border border-studio-border hover:border-brand-blue/60 rounded-xl overflow-hidden group transition duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue/60"
-             style="--stagger-delay: ${index * 65}ms;"
+             style="--stagger-delay: ${index * 60}ms;"
              data-category="${esc(item.category)}"
              data-gallery-index="${index}"
              role="button"
@@ -90,11 +90,11 @@
                alt="${esc(item.alt)}"
                loading="lazy"
                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           ${actionIcon}
-          <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-            <span class="font-semibold text-white text-sm leading-snug">${esc(item.title)}</span>
-            <span class="shrink-0 text-[10px] font-medium text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2 py-0.5 rounded-full backdrop-blur-sm">${esc(item.badge)}</span>
+          <div class="absolute inset-x-0 bottom-0 p-3.5 space-y-1">
+            <span class="inline-block text-[10px] font-medium text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2 py-0.5 rounded-full backdrop-blur-sm">${esc(item.badge)}</span>
+            <h3 class="font-semibold text-white text-xs sm:text-[13px] leading-snug line-clamp-1">${esc(item.title)}</h3>
           </div>
         </div>
       `;
@@ -106,7 +106,7 @@
         ${sectionHeader('Portofolio', 'Koleksi Hasil Pengambilan Gambar', esc)}
         <div class="flex flex-wrap gap-1.5" id="filterContainer">${filterButtons}</div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="galleryGrid">${galleryCards}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="galleryGrid">${galleryCards}</div>
     `;
   }
 
@@ -185,7 +185,7 @@
 
     container.innerHTML = `
       ${sectionHeader('Daftar Harga', 'Paket Liputan & Biaya', esc)}
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">${cards}</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">${cards}</div>
     `;
   }
 
