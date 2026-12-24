@@ -4,11 +4,11 @@ window.SkyLensData = {
     links: [
       { href: '#layanan', label: 'Layanan' },
       { href: '#karya', label: 'Portofolio' },
-      { href: '#harga', label: 'Paket & Harga' },
+      { href: '#alur', label: 'Alur Order' },
       { href: '#faq', label: 'Tanya Jawab' },
     ],
-    ctaText: 'Hubungi WA',
-    waMessage: 'Halo ProjectVisual.ID, mau tanya jadwal dan harga jasa video drone & dokumentasi acara.',
+    ctaText: 'Konsultasi WA',
+    waMessage: 'Halo ProjectVisual.ID, mau konsultasi jadwal dan kebutuhan jasa video drone / dokumentasi acara.',
   },
 
   hero: {
@@ -143,61 +143,13 @@ window.SkyLensData = {
     },
     {
       step: '03',
-      title: 'DP 30% Kunci Slot',
-      description: 'Jadwal resmi dikunci setelah pembayaran DP 30%, pelunasan maksimal saat acara selesai.',
+      title: 'Penawaran & Kunci Jadwal',
+      description: 'Estimasi biaya disesuaikan kebutuhan acara setelah konsultasi, lalu jadwal dikunci dengan DP.',
     },
     {
       step: '04',
       title: 'Liputan & Serah File',
       description: 'Eksekusi tepat waktu di lapangan dan pengiriman hasil editing rapi via Google Drive.',
-    },
-  ],
-
-  pricingPackages: [
-    {
-      label: 'Paket Drone',
-      title: 'Video Drone Only',
-      price: 'Rp 1.500.000',
-      features: [
-        '1 Pilot Drone + unit kamera 4K',
-        'Sesi terbang hingga 3 baterai / ±2–3 jam',
-        'Rekaman udara 4K stabil & sinematik',
-        'Semua file dikirim via Google Drive',
-      ],
-      ctaText: 'Pilih Paket Drone',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Video Drone Only.',
-      featured: false,
-    },
-    {
-      label: 'Paling Populer',
-      title: 'Dokumentasi Acara',
-      price: 'Rp 3.500.000',
-      features: [
-        'Tim dokumentasi acara profesional',
-        'Liputan acara maksimal 8 jam',
-        'Video Reels/TikTok (1 menit)',
-        'Video Highlight acara (3 menit)',
-        'Color grading natural & rapi',
-        'Flashdisk 32GB + Google Drive',
-      ],
-      ctaText: 'Pilih Dokumentasi Acara',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Dokumentasi Acara.',
-      featured: true,
-    },
-    {
-      label: 'Paket Komplit',
-      title: 'Dokumentasi Acara + Drone',
-      price: 'Rp 5.000.000',
-      features: [
-        'Tim dokumentasi acara + Pilot Drone',
-        'Liputan acara seharian penuh',
-        'Rekaman udara 4K + liputan darat',
-        'Video dokumentasi utuh + aerial cut',
-        'Seluruh file mentahan video diberikan',
-      ],
-      ctaText: 'Pilih Paket Komplit',
-      waMessage: 'Halo ProjectVisual.ID, saya tertarik dengan Paket Komplit Dokumentasi Acara + Drone.',
-      featured: false,
     },
   ],
 
@@ -213,35 +165,36 @@ window.SkyLensData = {
         'Sangat bisa. Kami melayani liputan di seluruh wilayah Indonesia. Biaya tiket/transportasi tim, akomodasi penginapan, dan koordinasi perizinan terbang drone di lokasi luar kota akan dibicarakan secara transparan di awal tanpa biaya tersembunyi.',
     },
     {
-      question: 'Bagaimana alur pembayaran dan sistem booking tanggal?',
+      question: 'Bagaimana sistem biaya dan alur booking tanggal?',
       answer:
-        'Untuk mengunci jadwal dan memastikan tim kami tidak diambil klien lain di tanggal tersebut, klien cukup membayar uang muka (DP) sebesar 30%. Sisa pelunasan dapat diselesaikan maksimal pada H-1 atau pada hari H saat acara selesai.',
+        'Kami tidak mematok paketan kaku—setiap acara memiliki kebutuhan lokasi, durasi, dan jenis kamera/drone yang berbeda. Estimasi biaya kami tentukan setelah konsultasi singkat, dan jadwal dikunci setelah pembayaran DP sesuai kesepakatan.',
     },
     {
       question: 'Apakah klien mendapatkan seluruh file mentahan (RAW)?',
       answer:
-        'Untuk Paket Komplit (Dokumentasi Acara + Drone), semua file mentahan video dokumentasi dan rekaman udara 4K otomatis kami berikan gratis. Untuk paket lainnya, file mentah bisa diminta dengan menyediakan media penyimpanan (harddisk/flashdisk eksternal).',
+        'Kebutuhan file mentahan dokumentasi maupun rekaman udara 4K bisa langsung didiskusikan saat konsultasi awal, dengan pengiriman via Google Drive atau menyiapkan media penyimpanan (harddisk/flashdisk eksternal).',
     },
   ],
 
   faqSidebar: {
-    prompt: 'Masih ada pertanyaan lain seputar jadwal, izin terbang drone, atau konsep acara?',
-    ctaText: 'Tanya langsung via WA',
-    waMessage: 'Halo ProjectVisual.ID, ada beberapa hal yang ingin saya tanyakan terkait jasa video drone & dokumentasi acara.',
+    prompt: 'Masih ada pertanyaan lain seputar jadwal, izin terbang drone, atau estimasi biaya?',
+    ctaText: 'Konsultasi langsung via WA',
+    waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi terkait jasa video drone & dokumentasi acara.',
   },
 
   consultCta: {
     eyebrow: 'Konsultasi & Booking',
-    title: 'Cek jadwal atau diskusi konsep acara',
+    title: 'Diskusikan konsep & estimasi biaya acara Anda',
     description:
-      'Isi detail singkat di samping untuk langsung mengirim format tanya jadwal ke WhatsApp kami.',
-    buttonText: 'Kirim ke WhatsApp',
-    waMessage: 'Halo ProjectVisual.ID, mau tanya ketersediaan jadwal.',
+      'Karena setiap proyek punya kebutuhan berbeda, isi detail singkat di samping untuk konsultasi jadwal dan penawaran langsung via WhatsApp.',
+    buttonText: 'Konsultasi ke WhatsApp',
+    waMessage: 'Halo ProjectVisual.ID, saya mau konsultasi jadwal dan kebutuhan acara.',
     packageOptions: [
-      'Video Drone Only (Rp 1.500.000)',
-      'Dokumentasi Acara (Rp 3.500.000)',
-      'Dokumentasi Acara + Drone (Rp 5.000.000)',
-      'Custom / Konsultasi Dulu',
+      'Video Drone (Aerial / FPV)',
+      'Dokumentasi Acara / Event',
+      'Dokumentasi Acara + Video Drone',
+      'Video Highlight / Reels Komersial',
+      'Masih Konsultasi Konsep',
     ],
   },
 

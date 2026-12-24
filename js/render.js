@@ -1,4 +1,4 @@
-// Modul renderer section konten: Layanan, Galeri, Harga, dan FAQ
+// Modul renderer section konten: Layanan, Galeri, Alur Pemesanan, dan FAQ
 (function () {
   function icon(name, className) {
     return window.SkyLensIcons ? window.SkyLensIcons.get(name, className) : '';
@@ -135,60 +135,6 @@
     `;
   }
 
-  function renderPricingSection(container, packages, config) {
-    if (!container) return;
-    const esc = config.escapeHtml;
-
-    const cards = packages
-      .map((pkg, index) => {
-        const cardClass = pkg.featured
-          ? 'reveal-item spotlight-card bg-gradient-to-b from-brand-blue/[0.10] to-studio-card border border-brand-blue/60 rounded-2xl p-6 flex flex-col justify-between space-y-6 relative shadow-xl'
-          : 'reveal-item spotlight-card bg-studio-card/70 border border-studio-border/80 rounded-2xl p-6 flex flex-col justify-between space-y-6';
-        const labelClass = pkg.featured
-          ? 'inline-block text-[11px] font-semibold text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2.5 py-0.5 rounded-full'
-          : 'inline-block text-[11px] font-semibold text-studio-textMuted uppercase tracking-wider';
-        const listClass = pkg.featured
-          ? 'text-xs text-slate-200 space-y-2.5 pt-4 border-t border-studio-border/80'
-          : 'text-xs text-slate-300 space-y-2.5 pt-4 border-t border-studio-border/80';
-        const ctaClass = pkg.featured
-          ? 'btn-sheen w-full py-2.5 rounded-lg bg-white text-black hover:bg-slate-200 text-xs font-semibold text-center transition'
-          : 'w-full py-2.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-slate-100 border border-studio-border text-xs font-semibold text-center transition';
-
-        return `
-          <div class="${cardClass}" style="--stagger-delay: ${index * 85}ms;">
-            <div class="space-y-3">
-              <div><span class="${labelClass}">${esc(pkg.label)}</span></div>
-              <h3 class="text-base font-bold text-white">${esc(pkg.title)}</h3>
-              <div class="text-2xl font-extrabold tracking-tight tabular-nums text-white">${esc(pkg.price)}</div>
-              <ul class="${listClass}">
-                ${pkg.features
-                  .map(
-                    (feature) => `
-                  <li class="flex items-start gap-2">
-                    ${icon('check', 'w-3.5 h-3.5 text-brand-blue shrink-0 mt-0.5')}
-                    <span>${esc(feature)}</span>
-                  </li>`
-                  )
-                  .join('')}
-              </ul>
-            </div>
-            <a href="${esc(config.buildWhatsAppUrl(pkg.waMessage))}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="${ctaClass}">
-              ${esc(pkg.ctaText)}
-            </a>
-          </div>
-        `;
-      })
-      .join('');
-
-    container.innerHTML = `
-      ${sectionHeader('Daftar Harga', 'Paket Liputan & Biaya', esc)}
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">${cards}</div>
-    `;
-  }
-
   function renderFaqSection(container, faqs, faqSidebar, config) {
     if (!container) return;
     const esc = config.escapeHtml;
@@ -239,7 +185,6 @@
     renderServicesSection,
     renderGallerySection,
     renderWorkflowSection,
-    renderPricingSection,
     renderFaqSection,
   };
 })();

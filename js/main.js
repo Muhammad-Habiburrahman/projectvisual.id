@@ -98,7 +98,7 @@
 
   function initScrollReveal() {
     const sections = Array.from(
-      document.querySelectorAll('#layanan, #karya, #alur, #harga, #faq, #konsultasi')
+      document.querySelectorAll('#layanan, #karya, #alur, #faq, #konsultasi')
     );
     if (sections.length === 0) return;
 
@@ -206,11 +206,11 @@
       const pkg = (form.elements.package.value || '').trim();
 
       const message = [
-        `Halo ${config.brandName}, saya mau cek ketersediaan jadwal:`,
+        `Halo ${config.brandName}, saya mau konsultasi jadwal & estimasi biaya:`,
         `• Nama/Instansi: ${name}`,
         `• Tanggal Acara: ${date}`,
         `• Lokasi: ${location}`,
-        `• Layanan/Paket: ${pkg}`,
+        `• Kebutuhan Layanan: ${pkg}`,
       ].join('\n');
 
       window.open(config.buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
@@ -303,7 +303,6 @@
       config
     );
     renderer.renderWorkflowSection(document.getElementById('alur'), data.workflowSteps, config);
-    renderer.renderPricingSection(document.getElementById('harga'), data.pricingPackages, config);
     renderer.renderFaqSection(document.getElementById('faq'), data.faqs, data.faqSidebar, config);
 
     layout.renderConsultCta(document.getElementById('konsultasi'), data.consultCta, config);
