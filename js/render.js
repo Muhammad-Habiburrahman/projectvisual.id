@@ -20,7 +20,7 @@
     const cards = services
       .map(
         (service, index) => `
-        <div class="reveal-item spotlight-card bg-studio-card/70 border border-studio-border/80 hover:border-brand-blue/40 rounded-2xl p-6 space-y-4 transition" style="--stagger-delay: ${index * 80}ms;">
+        <div class="reveal-item spotlight-card glass-rim bg-studio-card/70 border border-studio-border/80 hover:border-brand-blue/40 rounded-2xl p-6 space-y-4 transition" style="--stagger-delay: ${index * 80}ms;">
           <div class="flex items-center justify-between">
             ${icon(service.icon, 'w-7 h-7')}
             <span class="text-[11px] font-medium text-studio-textMuted">${esc(service.category)}</span>
@@ -69,12 +69,12 @@
         const isVideo = Boolean(item.video);
         const actionIcon = isVideo
           ? `
-            <span class="absolute top-2.5 right-2.5 px-2 py-1 rounded-full bg-brand-blue text-white text-[10px] font-semibold flex items-center gap-1 shadow-lg">
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-brand-blue/90 border border-white/25 text-white text-[10px] font-semibold flex items-center gap-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_rgba(0,136,255,0.35)] backdrop-blur-md">
               ${icon('play', 'w-2.5 h-2.5')}
               <span>Play</span>
             </span>`
           : `
-            <span class="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition duration-200 w-7 h-7 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-sm">
+            <span class="liquid-glass-pill absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition duration-200 w-7 h-7 rounded-full text-white flex items-center justify-center">
               ${icon('expand', 'w-3.5 h-3.5')}
             </span>`;
 
@@ -89,11 +89,11 @@
           <img src="${esc(item.image)}"
                alt="${esc(item.alt)}"
                loading="lazy"
-               class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           ${actionIcon}
           <div class="absolute inset-x-0 bottom-0 p-3.5 space-y-1">
-            <span class="inline-block text-[10px] font-medium text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2 py-0.5 rounded-full backdrop-blur-sm">${esc(item.badge)}</span>
+            <span class="inline-block text-[10px] font-medium text-white/95 bg-white/10 border border-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">${esc(item.badge)}</span>
             <h3 class="font-semibold text-white text-xs sm:text-[13px] leading-snug line-clamp-1">${esc(item.title)}</h3>
           </div>
         </div>
@@ -104,7 +104,7 @@
     container.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         ${sectionHeader('Portofolio', 'Koleksi Hasil Pengambilan Gambar', esc)}
-        <div class="flex flex-wrap gap-1.5" id="filterContainer">${filterButtons}</div>
+        <div class="liquid-glass-panel rounded-full p-1 inline-flex flex-wrap gap-1 self-start sm:self-auto" id="filterContainer">${filterButtons}</div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="galleryGrid">${galleryCards}</div>
     `;
@@ -117,7 +117,7 @@
     const stepCards = steps
       .map(
         (item, index) => `
-        <div class="reveal-item spotlight-card relative bg-studio-card/55 border border-studio-border/80 rounded-2xl p-5 space-y-2.5" style="--stagger-delay: ${index * 75}ms;">
+        <div class="reveal-item spotlight-card glass-rim relative bg-studio-card/55 border border-studio-border/80 rounded-2xl p-5 space-y-2.5" style="--stagger-delay: ${index * 75}ms;">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-brand-blue/15 border border-brand-blue/40 text-brand-blueLight text-[11px] font-bold tabular-nums flex items-center justify-center shrink-0">${esc(item.step)}</span>
             ${index < steps.length - 1 ? '<span class="hidden lg:block h-px flex-1 bg-gradient-to-r from-brand-blue/40 to-transparent"></span>' : ''}
@@ -142,7 +142,7 @@
     const items = faqs
       .map(
         (faq) => `
-        <details class="group bg-studio-card/70 border border-studio-border/80 open:border-brand-blue/40 rounded-xl p-4 sm:p-5 transition">
+        <details class="group glass-rim bg-studio-card/70 border border-studio-border/80 open:border-brand-blue/40 rounded-xl p-4 sm:p-5 transition">
           <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm text-white select-none">
             <span>${esc(faq.question)}</span>
             <span class="text-studio-textMuted transition-transform duration-200 group-open:rotate-45 text-lg leading-none shrink-0">+</span>

@@ -32,45 +32,47 @@
       .join('');
 
     container.innerHTML = `
-      <nav id="mainNav" class="border-b border-studio-border/60 bg-studio-bg/85 backdrop-blur-md fixed w-full top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" class="flex items-center gap-2.5 group">
-            <img src="${esc(config.logoImage)}"
-                 alt="Logo ${esc(config.brandName)}"
-                 class="w-9 h-9 rounded-lg object-cover border border-studio-border bg-black shrink-0">
-            <span class="font-bold tracking-tight text-white text-sm">${esc(config.brandPrefix)}<span class="text-brand-blue">${esc(config.brandAccent)}</span><span class="text-studio-textMuted font-normal">${esc(config.brandSuffix)}</span></span>
-          </a>
-
-          <div class="hidden md:flex items-center gap-8 text-xs text-studio-textMuted font-medium">
-            ${navLinks}
-          </div>
-
-          <div class="flex items-center gap-2">
-            <a href="${esc(config.buildWhatsAppUrl(data.waMessage))}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="px-3 sm:px-4 py-2 text-xs font-semibold rounded-lg bg-white text-black hover:bg-slate-200 transition flex items-center gap-1.5">
-              ${icon('whatsapp', 'w-3.5 h-3.5 text-brand-blue')}
-              <span>${esc(data.ctaText)}</span>
+      <div class="fixed inset-x-0 top-3 z-50 px-4 sm:px-6 pointer-events-none">
+        <div id="mainNav" class="max-w-5xl mx-auto pointer-events-auto">
+          <nav id="mainNavBar" class="liquid-glass rounded-2xl px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300">
+            <a href="#" class="flex items-center gap-2.5 group">
+              <img src="${esc(config.logoImage)}"
+                   alt="Logo ${esc(config.brandName)}"
+                   class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover border border-white/20 bg-black shrink-0">
+              <span class="font-bold tracking-tight text-white text-sm">${esc(config.brandPrefix)}<span class="text-brand-blue">${esc(config.brandAccent)}</span><span class="text-slate-300/80 font-normal">${esc(config.brandSuffix)}</span></span>
             </a>
 
-            <button type="button"
-                    id="mobileMenuBtn"
-                    aria-label="Buka menu navigasi"
-                    aria-expanded="false"
-                    aria-controls="mobileMenuPanel"
-                    class="md:hidden w-8 h-8 rounded-lg bg-studio-card border border-studio-border text-slate-200 hover:text-white hover:border-white/30 flex items-center justify-center transition">
-              <span id="mobileMenuIconOpen">${icon('menu', 'w-4 h-4')}</span>
-              <span id="mobileMenuIconClose" class="hidden">${icon('close', 'w-4 h-4')}</span>
-            </button>
+            <div class="hidden md:flex items-center gap-7 text-xs text-slate-300 font-medium">
+              ${navLinks}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="${esc(config.buildWhatsAppUrl(data.waMessage))}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-sheen px-3 sm:px-4 py-2 text-xs font-semibold rounded-xl bg-white text-black hover:bg-slate-200 transition flex items-center gap-1.5 shadow-md">
+                ${icon('whatsapp', 'w-3.5 h-3.5 text-brand-blue')}
+                <span>${esc(data.ctaText)}</span>
+              </a>
+
+              <button type="button"
+                      id="mobileMenuBtn"
+                      aria-label="Buka menu navigasi"
+                      aria-expanded="false"
+                      aria-controls="mobileMenuPanel"
+                      class="md:hidden w-8 h-8 rounded-xl liquid-glass-pill text-slate-100 flex items-center justify-center">
+                <span id="mobileMenuIconOpen">${icon('menu', 'w-4 h-4')}</span>
+                <span id="mobileMenuIconClose" class="hidden">${icon('close', 'w-4 h-4')}</span>
+              </button>
+            </div>
+          </nav>
+
+          <div id="mobileMenuPanel"
+               class="mobile-menu-panel md:hidden mt-2 rounded-2xl liquid-glass-panel px-3 py-3 space-y-1">
+            ${mobileLinks}
           </div>
         </div>
-
-        <div id="mobileMenuPanel"
-             class="hidden md:hidden border-t border-studio-border/70 bg-studio-bg/95 backdrop-blur-md px-6 py-4 space-y-1">
-          ${mobileLinks}
-        </div>
-      </nav>
+      </div>
     `;
   }
 
@@ -126,7 +128,7 @@
               ${icon('arrowRight', 'w-3.5 h-3.5 text-brand-blue')}
             </a>
             <a href="${esc(hero.secondaryHref)}"
-               class="px-5 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-slate-100 font-medium text-xs border border-white/15 backdrop-blur-sm transition">
+               class="liquid-glass-pill px-5 py-3 rounded-xl text-white font-medium text-xs">
               ${esc(hero.secondaryCta)}
             </a>
           </div>
@@ -270,8 +272,8 @@
          target="_blank"
          rel="noopener noreferrer"
          aria-label="${esc(floatingWa.label)}"
-         class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 bg-studio-card/95 hover:bg-slate-800 text-white px-3.5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 transition hover:-translate-y-0.5 border border-studio-border hover:border-brand-blue/60 backdrop-blur-md">
-        <span class="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center shrink-0">
+         class="liquid-glass-pill fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 text-white px-3.5 py-2.5 rounded-full flex items-center gap-2 hover:-translate-y-0.5">
+        <span class="w-6 h-6 rounded-full bg-brand-blue text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(0,136,255,0.45)]">
           ${icon('whatsapp', 'w-3.5 h-3.5')}
         </span>
         <span class="text-xs font-semibold tracking-tight hidden sm:inline pr-1">${esc(floatingWa.label)}</span>

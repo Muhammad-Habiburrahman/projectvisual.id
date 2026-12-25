@@ -5,63 +5,64 @@ details summary::-webkit-details-marker {
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 6rem;
 }
 
-/* 1. Hero Staggered Entrance */
+/* 1. Hero Staggered Entrance (Spring-Smooth) */
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .hero-stagger {
   opacity: 0;
-  animation: heroFadeUp 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: heroFadeUp 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: var(--stagger-delay, 0ms);
 }
 
 /* 2. Section & Card Staggered Scroll Reveal */
 .reveal-section {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 16px, 0);
   transition:
-    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .reveal-section.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--stagger-delay, 0ms);
 }
 
 .reveal-section.is-visible .reveal-item {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .gallery-item.is-filtering {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.96);
   transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: 0ms;
 }
 
@@ -77,11 +78,11 @@ section[id] {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 280ms ease;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
   background: radial-gradient(
-    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(0, 136, 255, 0.14),
-    transparent 70%
+    300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(0, 136, 255, 0.13),
+    transparent 72%
   );
   z-index: 0;
 }
@@ -100,6 +101,14 @@ section[id] {
 .btn-sheen {
   position: relative;
   overflow: hidden;
+  transition:
+    background-color 280ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.btn-sheen:active {
+  transform: scale(0.97);
 }
 
 .btn-sheen::after {
@@ -116,7 +125,7 @@ section[id] {
     transparent 100%
   );
   transform: skewX(-20deg);
-  transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 680ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
@@ -124,11 +133,42 @@ section[id] {
   left: 140%;
 }
 
-/* 4. Lightbox Zoom-Fade */
-@keyframes lightboxIn {
+/* 4. Lightbox Smooth Open/Close & Swap */
+.lightbox-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 280ms;
+}
+
+.lightbox-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.lightbox-content {
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 8px, 0);
+  transition:
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox-overlay.is-open .lightbox-content {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+@keyframes lightboxSwap {
   from {
-    opacity: 0;
-    transform: scale(0.96);
+    opacity: 0.35;
+    transform: scale(0.985);
   }
   to {
     opacity: 1;
@@ -136,20 +176,141 @@ section[id] {
   }
 }
 
-#lightboxOverlay.is-open #lightboxContent {
-  animation: lightboxIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+.lightbox-media-swap {
+  animation: lightboxSwap 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.lightbox-media-swap {
-  animation: lightboxIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+/* 5. Mobile Menu Smooth Sheet */
+.mobile-menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 280ms;
+}
+
+.mobile-menu-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+/* 6. iPhone Liquid Glass Surfaces */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(15, 18, 24, 0.56) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 36px rgba(0, 0, 0, 0.42);
+  transition:
+    background 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass.is-scrolled {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(16, 19, 25, 0.72) 55%,
+    rgba(12, 14, 18, 0.84) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.19);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 18px 44px rgba(0, 0, 0, 0.56);
+}
+
+.liquid-glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(16, 19, 26, 0.76) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(15, 19, 26, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+  transition:
+    background 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease;
+}
+
+.liquid-glass-pill:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(0, 136, 255, 0.14) 65%,
+    rgba(15, 19, 26, 0.56) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 28px rgba(0, 136, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.liquid-glass-pill:active {
+  transform: scale(0.96);
+}
+
+.glass-rim {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.nav-indicator {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-stagger,
   .reveal-section,
   .reveal-item,
-  #lightboxOverlay.is-open #lightboxContent,
-  .lightbox-media-swap {
+  .mobile-menu-panel,
+  .lightbox-overlay,
+  .lightbox-content,
+  .lightbox-media-swap,
+  .liquid-glass,
+  .liquid-glass-pill,
+  .nav-indicator {
     opacity: 1;
     transform: none;
     animation: none;

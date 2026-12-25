@@ -19,25 +19,26 @@
   function buildMarkup() {
     return `
       <div id="lightboxOverlay"
-           class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-6"
+           class="lightbox-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6"
            role="dialog"
            aria-modal="true"
+           aria-hidden="true"
            aria-labelledby="lightboxTitle">
         <button type="button"
                 id="lightboxClose"
                 aria-label="Tutup preview"
-                class="z-10 absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
+                class="liquid-glass-pill z-10 absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full text-white flex items-center justify-center">
           ${icon('close', 'w-5 h-5')}
         </button>
 
         <button type="button"
                 id="lightboxPrev"
                 aria-label="Karya sebelumnya"
-                class="z-10 absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
+                class="liquid-glass-pill z-10 absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full text-white flex items-center justify-center">
           ${icon('chevronLeft', 'w-5 h-5')}
         </button>
 
-        <div class="max-w-4xl w-full flex flex-col items-center gap-3" id="lightboxContent">
+        <div class="lightbox-content max-w-4xl w-full flex flex-col items-center gap-3" id="lightboxContent">
           <div id="lightboxStage" class="w-full bg-studio-card border border-studio-border rounded-xl overflow-hidden shadow-2xl flex items-center justify-center bg-black/60 touch-pan-y">
             <img id="lightboxImage"
                  src=""
@@ -52,7 +53,7 @@
           <div class="w-full flex items-center justify-between px-1 text-xs gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <span id="lightboxTitle" class="font-semibold text-white text-sm truncate"></span>
-              <span id="lightboxBadge" class="shrink-0 text-[11px] font-medium text-brand-blueLight bg-brand-blue/15 border border-brand-blue/30 px-2.5 py-0.5 rounded-full"></span>
+              <span id="lightboxBadge" class="liquid-glass-pill shrink-0 text-[11px] font-medium text-white/95 px-2.5 py-0.5 rounded-full"></span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="lightboxSwipeHint" class="text-[10px] font-medium text-studio-textMuted sm:hidden">Geser ↔</span>
@@ -64,7 +65,7 @@
         <button type="button"
                 id="lightboxNext"
                 aria-label="Karya berikutnya"
-                class="z-10 absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-studio-card/90 hover:bg-white hover:text-black text-white border border-studio-border flex items-center justify-center transition">
+                class="liquid-glass-pill z-10 absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full text-white flex items-center justify-center">
           ${icon('chevronRight', 'w-5 h-5')}
         </button>
       </div>
@@ -147,21 +148,25 @@
       lastTriggerEl = triggerEl || null;
 
       updateSlide();
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex', 'is-open');
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.classList.add('overflow-hidden');
       closeBtn.focus();
     }
 
     function close() {
-      if (overlay.classList.contains('hidden')) return;
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex', 'is-open');
+      if (!overlay.classList.contains('is-open')) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('overflow-hidden');
-      resetVideo();
-      imageEl.src = '';
-      imageEl.style.transform = '';
-      imageEl.style.opacity = '';
+      window.setTimeout(() => {
+        if (!overlay.classList.contains('is-open')) {
+          resetVideo();
+          imageEl.src = '';
+          imageEl.style.transform = '';
+          imageEl.style.opacity = '';
+        }
+      }, 280);
 
       if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
         lastTriggerEl.focus();
@@ -258,7 +263,7 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (overlay.classList.contains('hidden')) return;
+      if (!overlay.classList.contains('is-open')) return;
       if (event.key === 'Escape') close();
       if (event.key === 'ArrowLeft') step(-1);
       if (event.key === 'ArrowRight') step(1);

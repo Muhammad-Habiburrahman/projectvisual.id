@@ -2,9 +2,9 @@
 (function () {
   const FILTER_BTN_CLASSES = {
     active:
-      'filter-btn active-filter px-3.5 py-1.5 rounded-full text-xs bg-white text-black font-semibold transition',
+      'filter-btn active-filter px-3.5 py-1.5 rounded-full text-xs bg-white text-black font-semibold shadow-sm transition',
     inactive:
-      'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-studio-card text-studio-textMuted border border-studio-border hover:text-white transition',
+      'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.08] transition',
   };
 
   let filterTimer = null;
@@ -53,7 +53,7 @@
         });
       });
       filterTimer = null;
-    }, 160);
+    }, 220);
   }
 
   function initMobileMenu() {
@@ -66,7 +66,7 @@
     if (!nav || !menuBtn || !panel || !iconOpen || !iconClose) return;
 
     function setMenuOpen(isOpen) {
-      panel.classList.toggle('hidden', !isOpen);
+      panel.classList.toggle('is-open', isOpen);
       iconOpen.classList.toggle('hidden', isOpen);
       iconClose.classList.toggle('hidden', !isOpen);
       menuBtn.setAttribute('aria-expanded', String(isOpen));
@@ -74,7 +74,7 @@
     }
 
     menuBtn.addEventListener('click', () => {
-      setMenuOpen(panel.classList.contains('hidden'));
+      setMenuOpen(!panel.classList.contains('is-open'));
     });
 
     panel.addEventListener('click', (event) => {
@@ -84,13 +84,13 @@
     });
 
     document.addEventListener('click', (event) => {
-      if (!panel.classList.contains('hidden') && !nav.contains(event.target)) {
+      if (panel.classList.contains('is-open') && !nav.contains(event.target)) {
         setMenuOpen(false);
       }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !panel.classList.contains('hidden')) {
+      if (event.key === 'Escape' && panel.classList.contains('is-open')) {
         setMenuOpen(false);
       }
     });
@@ -218,14 +218,12 @@
   }
 
   function initNavbarScroll() {
-    const nav = document.getElementById('mainNav');
-    if (!nav) return;
+    const navBar = document.getElementById('mainNavBar');
+    if (!navBar) return;
 
     function updateNav() {
       const scrolled = window.scrollY > 20;
-      nav.classList.toggle('shadow-xl', scrolled);
-      nav.classList.toggle('border-studio-border', scrolled);
-      nav.classList.toggle('border-studio-border/60', !scrolled);
+      navBar.classList.toggle('is-scrolled', scrolled);
     }
 
     window.addEventListener('scroll', updateNav, { passive: true });
@@ -244,26 +242,35 @@
       return;
     }
 
-    let ticking = false;
-    function updateParallax() {
+    let targetY = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    function animateParallax() {
+      currentY += (targetY - currentY) * 0.14;
+      heroParallax.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0) scale(1.06)`;
+
+      if (Math.abs(targetY - currentY) > 0.15) {
+        rafId = window.requestAnimationFrame(animateParallax);
+      } else {
+        currentY = targetY;
+        heroParallax.style.transform = `translate3d(0, ${currentY.toFixed(1)}px, 0) scale(1.06)`;
+        rafId = null;
+      }
+    }
+
+    function updateParallaxTarget() {
       const scrollY = window.scrollY;
       const limit = heroHeader.offsetHeight + 120;
       if (scrollY <= limit) {
-        const offset = (scrollY * 0.2).toFixed(1);
-        heroParallax.style.transform = `translate3d(0, ${offset}px, 0) scale(1.06)`;
+        targetY = scrollY * 0.2;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(animateParallax);
+        }
       }
-      ticking = false;
     }
 
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateParallax);
-      },
-      { passive: true }
-    );
+    window.addEventListener('scroll', updateParallaxTarget, { passive: true });
   }
 
   function initCardSpotlight() {
