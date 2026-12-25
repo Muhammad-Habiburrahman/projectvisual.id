@@ -2,9 +2,9 @@
 (function () {
   const FILTER_BTN_CLASSES = {
     active:
-      'filter-btn active-filter px-3.5 py-1.5 rounded-full text-xs bg-white text-black font-semibold shadow-sm transition',
+      'filter-btn active-filter shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 rounded-full text-[11px] sm:text-xs bg-white text-black font-semibold shadow-sm transition',
     inactive:
-      'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.08] transition',
+      'filter-btn shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.08] transition',
   };
 
   let filterTimer = null;

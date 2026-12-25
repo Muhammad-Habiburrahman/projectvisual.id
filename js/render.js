@@ -102,9 +102,9 @@
       .join('');
 
     container.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         ${sectionHeader('Portofolio', 'Koleksi Hasil Pengambilan Gambar', esc)}
-        <div class="liquid-glass-panel rounded-full p-1 inline-flex flex-wrap gap-1 self-start sm:self-auto" id="filterContainer">${filterButtons}</div>
+        <div class="liquid-glass-panel rounded-full p-1 inline-flex items-center flex-nowrap gap-1 max-w-full overflow-x-auto no-scrollbar self-start md:self-auto shrink-0" id="filterContainer">${filterButtons}</div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="galleryGrid">${galleryCards}</div>
     `;

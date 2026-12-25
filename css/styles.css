@@ -4,6 +4,15 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 section[id] {
   scroll-margin-top: 6rem;
 }
