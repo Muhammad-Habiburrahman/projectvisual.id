@@ -290,6 +290,53 @@
     });
   }
 
+  function initOpeningSplash() {
+    const splash = document.getElementById('openingSplash');
+    if (!splash) {
+      document.body.classList.remove('is-splashing');
+      return;
+    }
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      document.body.classList.remove('is-splashing');
+      splash.remove();
+      return;
+    }
+
+    let closed = false;
+    function dismissSplash() {
+      if (closed) return;
+      closed = true;
+      splash.classList.add('is-leaving');
+      window.setTimeout(() => {
+        document.body.classList.remove('is-splashing');
+      }, 140);
+      window.setTimeout(() => {
+        splash.remove();
+      }, 640);
+    }
+
+    const autoTimer = window.setTimeout(dismissSplash, 1550);
+
+    splash.addEventListener('click', () => {
+      window.clearTimeout(autoTimer);
+      dismissSplash();
+    });
+
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape' && !closed) {
+          window.clearTimeout(autoTimer);
+          dismissSplash();
+        }
+      },
+      { once: true }
+    );
+  }
+
   function init() {
     const config = window.SkyLensConfig;
     const data = window.SkyLensData;
@@ -340,6 +387,7 @@
     initBookingForm(config);
     initScrollReveal();
     initActiveNav();
+    initOpeningSplash();
   }
 
   document.addEventListener('DOMContentLoaded', init);

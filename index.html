@@ -41,7 +41,48 @@
   <script src="js/tailwind-config.js"></script>
 </head>
 
-<body class="bg-studio-bg text-slate-100 font-sans selection:bg-white selection:text-black antialiased">
+<body class="is-splashing bg-studio-bg text-slate-100 font-sans selection:bg-white selection:text-black antialiased">
+
+  <!-- Opening Splash Animation (Ringan, SVG + CSS) -->
+  <div id="openingSplash" class="opening-splash cursor-pointer" role="status" aria-label="Memuat ProjectVisual.ID">
+    <div class="relative flex flex-col items-center text-center px-6 select-none">
+      <!-- Drone Terbang -->
+      <div class="opening-drone mb-3" aria-hidden="true">
+        <div class="opening-drone-body">
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+            <path d="M22 22L12 12M42 22L52 12M22 42L12 52M42 42L52 52" stroke="#E2E8F0" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="opening-rotor" cx="12" cy="12" r="7" stroke="#33A0FF" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <circle class="opening-rotor" cx="52" cy="12" r="7" stroke="#33A0FF" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <circle class="opening-rotor" cx="12" cy="52" r="7" stroke="#33A0FF" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <circle class="opening-rotor" cx="52" cy="52" r="7" stroke="#33A0FF" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <rect x="21" y="22" width="22" height="20" rx="6" fill="#131518" stroke="#FFFFFF" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="5" fill="#0088FF"/>
+            <circle cx="32" cy="32" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logo & Brand -->
+      <div class="opening-logo flex items-center gap-3">
+        <img src="assets/Logo.jpeg"
+             alt="Logo ProjectVisual.ID"
+             class="w-12 h-12 rounded-xl object-cover border border-white/20 shadow-lg bg-black">
+        <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Project<span class="text-[#0088FF]">Visual</span><span class="text-slate-300 font-normal">.ID</span>
+        </span>
+      </div>
+
+      <!-- Garis Aksen Biru -->
+      <div class="opening-line w-40 h-px bg-gradient-to-r from-transparent via-[#0088FF] to-transparent my-3.5"></div>
+
+      <!-- Tagline -->
+      <p class="opening-tagline text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-slate-300">
+        VISUALIZE <span class="text-[#0088FF]">•</span> CREATE <span class="text-[#0088FF]">•</span> INSPIRE
+      </p>
+
+      <span class="mt-8 text-[10px] font-medium text-slate-500 tracking-wide">Ketuk untuk lewati</span>
+    </div>
+  </div>
 
   <div id="navbar"></div>
   <div id="hero"></div>
