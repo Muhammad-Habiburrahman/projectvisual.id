@@ -345,12 +345,19 @@ body.is-splashing .hero-stagger {
 @keyframes droneGlideX {
   0% {
     opacity: 0;
-    transform: translate3d(-155px, 0, 0);
+    transform: translate3d(-150px, 0, 0);
   }
   18% {
     opacity: 1;
   }
-  80% {
+  38% {
+    transform: translate3d(-12px, 0, 0);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(14px, 0, 0);
+  }
+  82% {
     opacity: 1;
   }
   100% {
@@ -361,22 +368,36 @@ body.is-splashing .hero-stagger {
 
 @keyframes droneArcY {
   0% {
-    transform: translate3d(0, 38px, 0) rotate(-13deg) scale(0.8);
+    transform: translate3d(0, 22px, 0) rotate(-11deg) scale(0.8);
   }
-  50% {
-    transform: translate3d(0, -14px, 0) rotate(1deg) scale(1.05);
+  38% {
+    transform: translate3d(0, -4px, 0) rotate(-1.5deg) scale(1.04);
+  }
+  62% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg) scale(1.05);
   }
   100% {
-    transform: translate3d(0, -42px, 0) rotate(13deg) scale(0.84);
+    transform: translate3d(0, -34px, 0) rotate(12deg) scale(0.84);
   }
 }
 
-@keyframes rotorSpin {
+@keyframes bladeSweep {
   from {
-    transform: rotate(0deg);
+    transform: scaleX(0.22);
+    opacity: 0.55;
   }
   to {
-    transform: rotate(360deg);
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gimbalBeamPulse {
+  0%, 25%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
   }
 }
 
@@ -405,20 +426,23 @@ body.is-splashing .hero-stagger {
 .opening-drone {
   opacity: 0;
   will-change: transform, opacity;
-  animation: droneGlideX 1520ms cubic-bezier(0.37, 0, 0.63, 1) forwards;
-  filter: drop-shadow(0 10px 22px rgba(0, 136, 255, 0.32));
+  animation: droneGlideX 1580ms linear forwards;
+  filter: drop-shadow(0 10px 22px rgba(0, 136, 255, 0.30));
 }
 
 .opening-drone-body {
   will-change: transform;
-  animation: droneArcY 1520ms cubic-bezier(0.42, 0, 0.58, 1) forwards;
+  animation: droneArcY 1580ms ease-in-out forwards;
 }
 
-.opening-rotor {
+.opening-blade {
   transform-box: fill-box;
   transform-origin: center;
-  opacity: 0.85;
-  animation: rotorSpin 240ms linear infinite;
+  animation: bladeSweep 75ms linear infinite alternate;
+}
+
+.opening-beam {
+  animation: gimbalBeamPulse 1580ms ease-in-out forwards;
 }
 
 .opening-logo {
@@ -453,7 +477,8 @@ body.is-splashing .hero-stagger {
   .nav-indicator,
   .opening-drone,
   .opening-drone-body,
-  .opening-rotor,
+  .opening-blade,
+  .opening-beam,
   .opening-logo,
   .opening-tagline,
   .opening-line {
